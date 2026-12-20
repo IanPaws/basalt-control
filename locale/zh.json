@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Basalt 模型远程控制",
+    "description": "在侧栏查看 Basalt 模型状态，并启动、关闭或完成卸载。点击侧栏底部状态点打开面板；仅控制固定模型 unbound 与 Host 本机固定端点（Windows 127.0.0.1:8090；Mac 转发 127.0.0.1:18090），不负责启动已经退出的 basalt serve 进程。"
+  }
+}

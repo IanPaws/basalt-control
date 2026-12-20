@@ -1,0 +1,3 @@
+- insert:
+    - id: basalt-control
+      name: '@local/basalt-control'

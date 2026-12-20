@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Basalt model remote control",
+    "description": "View Basalt model status from the sidebar and start, stop, or finish unloading it. Click the sidebar footer status dot to open the panel. It controls only the fixed model unbound through the Host local fixed endpoint (Windows 127.0.0.1:8090; Mac forward 127.0.0.1:18090) and does not start an exited basalt serve process."
+  }
+}
