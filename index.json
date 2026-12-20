@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Ian's DSH Plugins",
+    "zh": "Ian 的 DSH 插件"
+  },
+  "description": {
+    "en": "Plugins published by Ian for DeepSeek Harness.",
+    "zh": "Ian 为 DeepSeek Harness 发布的插件。"
+  },
+  "plugins": [
+    {
+      "name": "@local/basalt-control",
+      "title": {
+        "en": "Basalt Control",
+        "zh": "Basalt 控制"
+      },
+      "description": {
+        "en": "Show Basalt model status and control start/stop for the fixed model unbound from DeepSeek Harness.",
+        "zh": "在 DeepSeek Harness 中查看 Basalt 模型状态，并启停固定模型 unbound。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxNCIgZmlsbD0iIzFmMjkzNyIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiM2MGE1ZmEiLz4KICA8cmVjdCB4PSIxNCIgeT0iMjciIHdpZHRoPSIyNCIgaGVpZ2h0PSI3IiByeD0iMy41IiBmaWxsPSIjOTNjNWZkIi8+CiAgPHBhdGggZD0iTTQyIDI5LjV2LTUuNSIgc3Ryb2tlPSIjZjhmYWZjIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDQ1LjVhOC41IDguNSAwIDEgMCAwLTE3IDguNSA4LjUgMCAwIDAgMCAxN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y4ZmFmYyIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICA8cGF0aCBkPSJNMzIgMjYuNXY4LjUiIHN0cm9rZT0iI2Y4ZmFmYyIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=",
+      "author": "Ian (IanPaws)",
+      "homepage": "https://github.com/IanPaws/basalt-control#readme",
+      "repository": {
+        "url": "https://github.com/IanPaws/basalt-control"
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1797777508,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/IanPaws/basalt-control",
+            "commit": "44c6f8029c075929d7fcb7b26223c22586eb7e58"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0"
+          }
+        }
+      ]
+    }
+  ]
+}
