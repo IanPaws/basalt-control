@@ -1,6 +1,6 @@
 {
   "name": "@local/basalt-control",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "DeepSeek Harness plugin that shows Basalt model status and controls start/stop for the fixed model 'unbound'.",
   "license": "MIT",
   "author": "Ian (IanPaws)",

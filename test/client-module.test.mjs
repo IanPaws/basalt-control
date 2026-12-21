@@ -103,6 +103,18 @@ test('client bundle registers the documented module shape and slots', () => {
   }
 })
 
+test('plugin icon uses monochrome geometric core with hover animation keyframes', () => {
+  const source = fs.readFileSync(clientPath, 'utf8')
+  assert.ok(source.includes('basalt-orbit-spin'))
+  assert.ok(source.includes('basalt-core-pulse'))
+  assert.ok(source.includes('function BasaltIcon'))
+  assert.ok(source.includes('animate: hover'))
+  const iconSvg = fs.readFileSync(path.resolve(here, '..', 'icon.svg'), 'utf8')
+  assert.ok(iconSvg.includes('M12 2.8 19.95'))
+  assert.ok(iconSvg.includes('#1F1F1F'))
+  assert.equal(iconSvg.includes('#60a5fa'), false)
+})
+
 test('client bundle does not contain literal secret values or upstream credentials', () => {
   const source = fs.readFileSync(clientPath, 'utf8')
   assert.equal(/Authorization\s*:/i.test(source), false)

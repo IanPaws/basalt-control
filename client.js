@@ -447,6 +447,49 @@ window.__ModuleLoader__.load({
       )
     }
 
+    function BasaltIcon({ size = 20, animate = false }) {
+      const orbitStyle = {
+        transformOrigin: '12px 12px',
+        transformBox: 'view-box',
+        ...(animate ? { animation: 'basalt-orbit-spin 2.6s linear infinite' } : {}),
+      }
+      const coreStyle = {
+        transformOrigin: '12px 12px',
+        transformBox: 'view-box',
+        ...(animate ? { animation: 'basalt-core-pulse 1.15s ease-in-out infinite' } : {}),
+      }
+      return h(
+        'svg',
+        {
+          width: size,
+          height: size,
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          stroke: 'currentColor',
+          strokeWidth: 1.8,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+          'aria-hidden': true,
+          focusable: 'false',
+          style: { display: 'block', flexShrink: 0, overflow: 'visible' },
+        },
+        h(
+          'style',
+          null,
+          '@keyframes basalt-orbit-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}' +
+            '@keyframes basalt-core-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.55}}',
+        ),
+        h('path', { d: 'M12 2.8 19.95 7.4v9.2L12 21.2 4.05 16.6V7.4Z' }),
+        h(
+          'g',
+          { style: orbitStyle },
+          h('path', { d: 'M15.44 7.09a6 6 0 0 1 0 9.82' }),
+          h('path', { d: 'M8.56 16.91a6 6 0 0 1 0-9.82' }),
+        ),
+        h('circle', { cx: 12, cy: 12, r: 1.85, fill: 'currentColor', stroke: 'none', style: coreStyle }),
+      )
+    }
+
     function createComponents(store, t) {
       function FooterAction(props) {
         const state = useStore(store)
@@ -486,13 +529,13 @@ window.__ModuleLoader__.load({
                 appearance: 'none',
                 border: 'none',
                 background: hover ? COLOR.hover : 'transparent',
-                color: COLOR.textSecondary,
+                color: hover ? COLOR.textPrimary : COLOR.textSecondary,
                 borderRadius: 8,
-                padding: wide ? '6px 8px' : '6px',
+                padding: wide ? '5px 8px' : '5px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: wide ? 'flex-start' : 'center',
-                gap: 6,
+                gap: 8,
                 width: wide ? '100%' : 'auto',
                 minWidth: 0,
                 fontFamily: 'inherit',
@@ -500,19 +543,41 @@ window.__ModuleLoader__.load({
                 lineHeight: 1.2,
                 cursor: 'pointer',
                 textAlign: 'left',
+                transition: 'background-color 140ms ease, color 140ms ease',
               },
             },
-            h('span', {
-              'aria-hidden': true,
-              style: {
-                width: 8,
-                height: 8,
-                borderRadius: 999,
-                background: meta.dot,
-                flexShrink: 0,
-                display: 'inline-block',
+            h(
+              'span',
+              {
+                'aria-hidden': true,
+                style: {
+                  position: 'relative',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 20,
+                  height: 20,
+                  flexShrink: 0,
+                  color: COLOR.textPrimary,
+                  transform: hover ? 'scale(1.06)' : 'scale(1)',
+                  transition: 'transform 180ms ease',
+                },
               },
-            }),
+              h(BasaltIcon, { size: 20, animate: hover }),
+              h('span', {
+                style: {
+                  position: 'absolute',
+                  right: -2,
+                  bottom: -1,
+                  width: 7,
+                  height: 7,
+                  borderRadius: 999,
+                  background: meta.dot,
+                  boxShadow: '0 0 0 1.5px var(--dsw-alias-bg-primary, light-dark(#ffffff, #1b1b1b))',
+                  display: 'block',
+                },
+              }),
+            ),
             wide
               ? h(
                   'span',
@@ -809,8 +874,33 @@ window.__ModuleLoader__.load({
                 { style: { minWidth: 0 } },
                 h(
                   'div',
-                  { style: { fontSize: 15, fontWeight: 600, lineHeight: 1.3 } },
-                  t('title'),
+                  {
+                    style: {
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 9,
+                      minWidth: 0,
+                    },
+                  },
+                  h(
+                    'span',
+                    {
+                      'aria-hidden': true,
+                      style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        color: COLOR.textPrimary,
+                      },
+                    },
+                    h(BasaltIcon, { size: 22 }),
+                  ),
+                  h(
+                    'div',
+                    { style: { fontSize: 15, fontWeight: 600, lineHeight: 1.3 } },
+                    t('title'),
+                  ),
                 ),
                 h(
                   'div',

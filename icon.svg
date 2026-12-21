@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#1f2937"/>
-  <rect x="14" y="15" width="36" height="7" rx="3.5" fill="#60a5fa"/>
-  <rect x="14" y="27" width="24" height="7" rx="3.5" fill="#93c5fd"/>
-  <path d="M42 29.5v-5.5" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M32 45.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17z" fill="none" stroke="#f8fafc" stroke-width="3.5"/>
-  <path d="M32 26.5v8.5" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Basalt Control">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#F7F6F2"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" fill="none" stroke="#E6E3DB" stroke-width="1.5"/>
+  <g transform="translate(32 32) scale(2.35) translate(-12 -12)" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.8 19.95 7.4v9.2L12 21.2 4.05 16.6V7.4Z"/>
+    <path d="M15.44 7.09a6 6 0 0 1 0 9.82"/>
+    <path d="M8.56 16.91a6 6 0 0 1 0-9.82"/>
+    <circle cx="12" cy="12" r="1.85" fill="#1F1F1F" stroke="none"/>
+  </g>
 </svg>
