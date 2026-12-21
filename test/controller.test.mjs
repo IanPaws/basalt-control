@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 
 import { BasaltController, endpointForPlatform } from '../lib/controller.js'
-import { normalizeUpstream, projectState } from '../lib/state.js'
+import { deriveModelDisplay, normalizeUpstream, projectState } from '../lib/state.js'
 import { HttpBasaltClient, UpstreamError } from '../lib/upstream.js'
 import { startMockBasalt } from './mock-basalt.mjs'
 
@@ -89,6 +89,23 @@ test('pause unload:false keeps the model loaded (paused_loaded), never paused_un
     { model: 'unbound' },
   )
   assert.equal(loadingFacts.context, null)
+})
+
+test('model display name derives from /props model_path while control alias stays unbound', async (t) => {
+  const { mock, controller } = await setup(t)
+  await controller.start()
+  const snap = controller.getSnapshot()
+  assert.equal(snap.model, 'unbound')
+  assert.equal(snap.model_display, 'Qwen4-35B-A3B-Unbound-NVFP4')
+  assert.equal(mock.state.propsCalls, 1)
+
+  await controller.refreshFresh()
+  assert.equal(mock.state.propsCalls, 1)
+
+  // Pure fallback behavior for POSIX paths and missing metadata.
+  assert.equal(deriveModelDisplay({ model_path: '/models/unbound/Qwen4-35B-A3B.basalt' }), 'Qwen4-35B-A3B')
+  assert.equal(deriveModelDisplay({ model_alias: 'unbound' }, 'unbound'), 'unbound')
+  assert.equal(deriveModelDisplay(null, 'unbound'), 'unbound')
 })
 
 test('paused_loaded recovery after Host restart, restore, idle stop, unload:false semantics', async (t) => {

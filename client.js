@@ -353,6 +353,7 @@ window.__ModuleLoader__.load({
         connection: 'offline',
         stale: true,
         model: 'unbound',
+        model_display: 'unbound',
         loaded: false,
         loading: false,
         paused: false,
@@ -974,7 +975,7 @@ window.__ModuleLoader__.load({
                   fontSize: 12,
                 },
               },
-              h(DetailRow, { label: t('detail.model'), value: view.model || 'unbound' }),
+              h(DetailRow, { label: t('detail.model'), value: view.model_display || view.model || 'unbound' }),
               h(DetailRow, { label: t('detail.context'), value: contextValue }),
               h(DetailRow, {
                 label: t('detail.admission'),

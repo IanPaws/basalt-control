@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）桌面插件：在 DSH 界面里查看 Basalt 固定模型 `unbound` 的真实状态、启动进度，并执行启动、关闭、完成卸载和恢复服务。适合在 Mac 上通过本机端口转发控制台式机的 Basalt，也支持在 Windows 上直接控制本机 Basalt。
 
-- 当前版本：`0.1.1`
+- 当前版本：`0.1.2`
 - 插件包名：`@local/basalt-control`（通过 Git 分发，不发布到 npm；保留包名以兼容已有本地 `link:` 安装）
 - 适用：DSH Desktop `0.3.0-rc.1` 至 `<0.4.0`（macOS / Windows）
 - 控制对象：Basalt v0.10.0 中固定模型 `unbound`
@@ -10,7 +10,7 @@ DeepSeek Harness（DSH）桌面插件：在 DSH 界面里查看 Basalt 固定模
 ## 功能
 
 - **侧栏状态入口**：位于 `sidebar.footer.action`。展开侧栏时显示状态文案（如 `Basalt · 已关闭`、`Basalt · 就绪`，加载时附带百分比）；折叠侧栏时显示状态圆点。
-- **状态面板**：点击侧栏入口打开对话框，展示模型名、上下文、准入状态、工作负载、当前操作、最近成功刷新时间、数据是否实时/过期，以及按状态投影出的操作按钮。
+- **状态面板**：点击侧栏入口打开对话框，展示模型显示名、上下文、准入状态、工作负载、当前操作、最近成功刷新时间、数据是否实时/过期，以及按状态投影出的操作按钮。模型显示名优先读取 `/props.model_path` 的文件名（去掉 `.basalt` 等扩展名），仅在读取失败时回退到控制别名 `unbound`；API 控制目标仍固定为 `unbound`。
 - **状态投影**：支持 `offline`、`unloaded`、`loading`、`ready`、`busy`、`stopping`、`paused_unloaded`、`paused_loaded`、`error` 九种状态。
 - **真实进度**：启动后由 Host 轮询 Basalt `/health.percent`，面板显示百分比和进度条；不使用假进度条或剩余时间估算。
 - **安全操作**：

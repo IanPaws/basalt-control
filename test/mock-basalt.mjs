@@ -50,6 +50,8 @@ export async function startMockBasalt(options = {}) {
     loadBodies: [],
     healthCalls: 0,
     statusCalls: 0,
+    propsCalls: 0,
+    modelPath: 'E:\\models\\Basalt\\unbound-basalt-1.4\\Qwen4-35B-A3B-Unbound-NVFP4.basalt',
     activeLoads: new Set(),
     ...options,
   }
@@ -163,6 +165,17 @@ export async function startMockBasalt(options = {}) {
         },
         activity: { in_flight: state.running + state.queued },
         swap: state.swap,
+      })
+      return
+    }
+
+    if (req.method === 'GET' && path === '/props') {
+      state.propsCalls += 1
+      sendJson(res, 200, {
+        model_alias: 'unbound',
+        model_path: state.modelPath,
+        build_info: 'basalt 0.10.0',
+        total_slots: 8,
       })
       return
     }
