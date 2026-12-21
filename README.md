@@ -2,15 +2,15 @@
 
 DeepSeek Harness（DSH）桌面插件：在 DSH 界面里查看 Basalt 固定模型 `unbound` 的真实状态、启动进度，并执行启动、关闭、完成卸载和恢复服务。适合在 Mac 上通过本机端口转发控制台式机的 Basalt，也支持在 Windows 上直接控制本机 Basalt。
 
-- 当前版本：`0.1.3`
+- 当前版本：`0.1.4`
 - 插件包名：`@local/basalt-control`（通过 Git 分发，不发布到 npm；保留包名以兼容已有本地 `link:` 安装）
 - 适用：DSH Desktop `0.3.0-rc.1` 至 `<0.4.0`（macOS / Windows）
 - 控制对象：Basalt v0.10.0 中固定模型 `unbound`
 
 ## 功能
 
-- **侧栏状态入口**：位于 `sidebar.footer.action`。展开侧栏时显示极简线框「Basalt 核心」图标与状态文案（如 `Basalt · 已关闭`、`Basalt · 就绪`，加载时附带百分比）；折叠侧栏时显示图标。图标右下角状态点保留原有状态色；鼠标悬浮时图标轻微放大，内部轨道旋转、核心点脉动。插件清单使用同款 64px 浅色圆角图标 `icon.svg`。
-- **状态面板**：点击侧栏入口打开对话框，展示模型显示名、上下文、准入状态、工作负载、当前操作、最近成功刷新时间、数据是否实时/过期，以及按状态投影出的操作按钮。模型显示名优先读取 `/props.model_path` 的文件名（去掉 `.basalt` 等扩展名），仅在读取失败时回退到控制别名 `unbound`；API 控制目标仍固定为 `unbound`。
+- **侧栏状态入口**：位于 `sidebar.footer.action`。展开侧栏时显示极简线框「Basalt 核心」图标与状态文案（如 `Basalt · 已待机`、`Basalt · 就绪`，加载时附带百分比）；折叠侧栏时显示图标。图标右下角状态点保留原有状态色；鼠标悬浮时图标轻微放大，内部轨道旋转 45°，加载时轨道持续旋转。插件清单使用同款 64px 浅色圆角图标 `icon.svg`。
+- **状态浮层**：点击侧栏入口在入口正上方打开非模态 Popover（上方空间不足时回退到入口下方），默认展示状态、模型显示名、状态说明、关键摘要和主操作按钮；「详细信息」按需展开模型、上下文、准入、当前操作和更新时间。模型显示名优先读取 `/props.model_path` 的文件名（去掉 `.basalt` 等扩展名），仅在读取失败时回退到控制别名 `unbound`；API 控制目标仍固定为 `unbound`。有请求运行时点击「关闭模型」会在浮层内展开二次确认。
 - **状态投影**：支持 `offline`、`unloaded`、`loading`、`ready`、`busy`、`stopping`、`paused_unloaded`、`paused_loaded`、`error` 九种状态。
 - **真实进度**：启动后由 Host 轮询 Basalt `/health.percent`，面板显示百分比和进度条；不使用假进度条或剩余时间估算。
 - **安全操作**：
@@ -123,14 +123,16 @@ git+https://github.com/IanPaws/basalt-control.git
 ## UI 与样式兼容
 
 - 侧栏入口使用 `<section data-dsh-claude-footer-block>` 包裹按钮，以兼容 `dsh-claude-style` 对 `sidebar.footer.action` 的接管规则。
-- 面板通过 `ReactDOM.createPortal` 挂载到 `document.body`，避免 `shell.overlay` 被侧栏遮挡。
+- 浮层通过 `ReactDOM.createPortal` 挂载到 `document.body`，锚定在侧栏入口上方，避免被侧栏遮挡；浮层本身不设遮罩，关闭时不影响后台任务。
 - 颜色使用 DSH 主题 CSS 变量并带 fallback，不硬编码只适用于单一主题的色值。
-- 支持 `Escape` 和点击遮罩关闭面板；加载/关闭进行中仍可关闭面板，但后台任务继续并按状态重新投影。
+- 支持 `Escape`、关闭按钮和点击外部关闭浮层；加载/关闭进行中仍可关闭浮层，后台任务继续并按状态重新投影。
+- 展开/收起详情使用 CSS grid 高度过渡，首次弹出与详情过渡统一为 240ms 展开、170ms 收起；箭头使用统一 SVG 图标，并遵循 `prefers-reduced-motion`。
 
 ## 文件结构
 
 ```
 basalt-control/
+├── .gitattributes        # 文本文件统一 LF 换行
 ├── package.json          # DSH 插件清单、exports、client 注入配置
 ├── cordis.patch.yml      # 插件包 patch
 ├── index.js              # Host 插件入口与 /basalt-control/* 路由
