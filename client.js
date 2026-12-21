@@ -15,17 +15,22 @@ window.__ModuleLoader__.load({
     const inject = ['slots', 'locale']
 
     const zh = {
-      title: 'Basalt · unbound',
+      title: 'Basalt',
       footerPrefix: 'Basalt',
       'action.start': '启动模型',
       'action.stop': '关闭模型',
       'action.completeUnload': '完成卸载',
       'action.restore': '恢复服务',
       'action.closePanel': '关闭面板',
+      'action.confirmStop': '确认关闭',
+      'action.cancel': '取消',
+      'action.retry': '重新连接',
+      'details.show': '详细信息',
+      'details.hide': '收起详情',
       'state.offline': 'Basalt 离线',
       'state.error': '状态异常',
       'state.unloaded': '模型未加载',
-      'state.paused_unloaded': '已关闭',
+      'state.paused_unloaded': '已待机',
       'state.loading': '模型加载中',
       'state.ready': '就绪',
       'state.busy': '有请求运行',
@@ -34,21 +39,21 @@ window.__ModuleLoader__.load({
       'short.offline': '离线',
       'short.error': '错误',
       'short.unloaded': '未加载',
-      'short.paused_unloaded': '已关闭',
+      'short.paused_unloaded': '已待机',
       'short.loading': '加载中',
       'short.ready': '就绪',
       'short.busy': '有请求',
       'short.stopping': '等待卸载',
       'short.paused_loaded': '已暂停',
-      'desc.offline': '无法连接台式机上的 Basalt 服务。',
+      'desc.offline': '无法连接 Basalt 服务，启动和关闭暂不可用。',
       'desc.error': 'Basalt 返回了异常状态或鉴权失败。',
-      'desc.unloaded': '模型未加载，推理请求可自动加载。',
-      'desc.paused_unloaded': '已关闭，请求不会唤醒模型。',
-      'desc.loading': '正在加载模型。',
-      'desc.ready': '模型已加载，可以接受请求。',
-      'desc.busy': '模型已加载，当前有请求正在运行或排队。',
-      'desc.stopping': '新请求已被拒绝，现有请求结束后会自动释放模型。',
-      'desc.paused_loaded': '服务已暂停，但模型尚未卸载，仍占用显存和内存。',
+      'desc.unloaded': '服务在线，发起请求可触发模型加载。',
+      'desc.paused_unloaded': '服务在线，模型已卸载，新请求已暂停。',
+      'desc.loading': '正在加载模型，关闭面板不会中断加载。',
+      'desc.ready': '模型已加载，可以接收请求。',
+      'desc.busy': '模型已加载，有请求正在运行或排队。',
+      'desc.stopping': '新请求已暂停，等待现有请求结束并卸载模型。',
+      'desc.paused_loaded': '新请求已暂停，模型仍驻留并占用资源。',
       'progress.waiting': '等待进度…',
       'progress.hint': '进度来自 Basalt /health.percent，不代表剩余时间。',
       'progress.loadingNote': '第一版需等待加载完成后再关闭。',
@@ -58,10 +63,10 @@ window.__ModuleLoader__.load({
       'stale.warning': '数据可能已过期，显示的是上次成功刷新的状态。',
       'detail.model': '模型',
       'detail.context': '上下文',
-      'detail.admission': '准入',
-      'detail.admission.paused': '已暂停（拒绝新请求）',
-      'detail.admission.unpaused': '允许请求',
-      'detail.workload': '工作负载',
+      'detail.admission': '新请求',
+      'detail.admission.paused': '已暂停',
+      'detail.admission.unpaused': '接收',
+      'detail.workload': '请求',
       'detail.workload.idle': '空闲',
       'detail.workload.running': '运行',
       'detail.workload.queued': '排队',
@@ -69,12 +74,12 @@ window.__ModuleLoader__.load({
       'detail.operation.idle': '空闲',
       'detail.operation.starting': '正在启动',
       'detail.operation.stopping': '正在关闭',
-      'detail.updated': '最近成功刷新',
+      'detail.updated': '更新于',
       'detail.freshness': '数据状态',
       'detail.fresh': '实时',
       'detail.stale': '已过期',
       never: '尚无',
-      closeHint: '关闭会暂停所有客户端的新请求，并在现有请求结束后卸载模型。',
+      closeHint: '关闭后，所有客户端的新请求都会暂停，并在现有请求结束后卸载模型。',
       pending: '正在提交…',
       'host.routeError': '无法连接插件后台路由',
       'error.unknown': '未知错误',
@@ -82,17 +87,22 @@ window.__ModuleLoader__.load({
     }
 
     const en = {
-      title: 'Basalt · unbound',
+      title: 'Basalt',
       footerPrefix: 'Basalt',
       'action.start': 'Start model',
       'action.stop': 'Stop model',
       'action.completeUnload': 'Finish unload',
       'action.restore': 'Resume service',
       'action.closePanel': 'Close panel',
+      'action.confirmStop': 'Confirm stop',
+      'action.cancel': 'Cancel',
+      'action.retry': 'Reconnect',
+      'details.show': 'Details',
+      'details.hide': 'Hide details',
       'state.offline': 'Basalt offline',
       'state.error': 'Status error',
       'state.unloaded': 'Model unloaded',
-      'state.paused_unloaded': 'Closed',
+      'state.paused_unloaded': 'Standby',
       'state.loading': 'Model loading',
       'state.ready': 'Ready',
       'state.busy': 'Requests running',
@@ -101,21 +111,21 @@ window.__ModuleLoader__.load({
       'short.offline': 'offline',
       'short.error': 'error',
       'short.unloaded': 'unloaded',
-      'short.paused_unloaded': 'closed',
+      'short.paused_unloaded': 'standby',
       'short.loading': 'loading',
       'short.ready': 'ready',
       'short.busy': 'busy',
       'short.stopping': 'unloading',
       'short.paused_loaded': 'paused',
-      'desc.offline': 'Cannot reach the Basalt service on the desktop.',
+      'desc.offline': 'Cannot reach Basalt. Start and stop are unavailable.',
       'desc.error': 'Basalt returned an error status or rejected authentication.',
-      'desc.unloaded': 'The model is not loaded; inference requests may load it automatically.',
-      'desc.paused_unloaded': 'Closed. Requests cannot wake the model.',
-      'desc.loading': 'Loading the model.',
+      'desc.unloaded': 'The service is online. A request can trigger model loading.',
+      'desc.paused_unloaded': 'Service online, model unloaded, and new requests paused.',
+      'desc.loading': 'Loading the model. Closing this panel will not interrupt it.',
       'desc.ready': 'The model is loaded and ready for requests.',
       'desc.busy': 'The model is loaded and requests are running or queued.',
-      'desc.stopping': 'New requests are paused; the model will be unloaded when active requests drain.',
-      'desc.paused_loaded': 'Admission is paused, but the model is still loaded and holding memory and VRAM.',
+      'desc.stopping': 'New requests are paused while active requests drain and the model unloads.',
+      'desc.paused_loaded': 'New requests are paused; the resident model still holds resources.',
       'progress.waiting': 'Waiting for progress…',
       'progress.hint': 'Progress comes from Basalt /health.percent and is not an ETA.',
       'progress.loadingNote': 'This first version waits for loading to finish before allowing stop.',
@@ -125,10 +135,10 @@ window.__ModuleLoader__.load({
       'stale.warning': 'This data may be stale; it shows the last successful refresh.',
       'detail.model': 'Model',
       'detail.context': 'Context',
-      'detail.admission': 'Admission',
-      'detail.admission.paused': 'Paused (new requests refused)',
-      'detail.admission.unpaused': 'Accepting requests',
-      'detail.workload': 'Workload',
+      'detail.admission': 'New requests',
+      'detail.admission.paused': 'Paused',
+      'detail.admission.unpaused': 'Accepted',
+      'detail.workload': 'Requests',
       'detail.workload.idle': 'Idle',
       'detail.workload.running': 'running',
       'detail.workload.queued': 'queued',
@@ -136,7 +146,7 @@ window.__ModuleLoader__.load({
       'detail.operation.idle': 'Idle',
       'detail.operation.starting': 'Starting',
       'detail.operation.stopping': 'Stopping',
-      'detail.updated': 'Last successful refresh',
+      'detail.updated': 'Updated',
       'detail.freshness': 'Data state',
       'detail.fresh': 'Fresh',
       'detail.stale': 'Stale',
@@ -189,6 +199,7 @@ window.__ModuleLoader__.load({
       let disposed = false
       let inFlight = false
       let timer = null
+      let anchor = null
       const listeners = new Set()
 
       function emit() {
@@ -324,6 +335,12 @@ window.__ModuleLoader__.load({
         dispose,
         refresh,
         performAction,
+        setAnchor(node) {
+          anchor = node
+        },
+        getAnchor() {
+          return anchor
+        },
         toggleOpen() {
           open = !open
           emit()
@@ -342,6 +359,31 @@ window.__ModuleLoader__.load({
       const [, setTick] = React.useState(0)
       React.useEffect(() => store.subscribe(() => setTick((value) => value + 1)), [store])
       return store.get()
+    }
+
+    function useReducedMotion() {
+      const query = '(prefers-reduced-motion: reduce)'
+      const [reduced, setReduced] = React.useState(() => {
+        return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+          ? window.matchMedia(query).matches
+          : false
+      })
+      React.useEffect(() => {
+        if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined
+        const media = window.matchMedia(query)
+        const update = () => setReduced(media.matches)
+        update()
+        if (typeof media.addEventListener === 'function') {
+          media.addEventListener('change', update)
+          return () => media.removeEventListener('change', update)
+        }
+        if (typeof media.addListener === 'function') {
+          media.addListener(update)
+          return () => media.removeListener(update)
+        }
+        return undefined
+      }, [])
+      return reduced
     }
 
     function effectiveView(state, t) {
@@ -395,7 +437,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    function Btn({ label, onClick, disabled, tone, title, t }) {
+    function Btn({ label, onClick, disabled, tone, title, t, fullWidth = false }) {
       const [hover, setHover] = React.useState(false)
       const isPrimary = tone === 'primary'
       const isDanger = tone === 'danger'
@@ -420,6 +462,12 @@ window.__ModuleLoader__.load({
         border: isPrimary || isDanger ? '1px solid transparent' : '1px solid ' + COLOR.border,
         borderRadius: 8,
         padding: '7px 12px',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: fullWidth ? '100%' : undefined,
+        minHeight: 34,
+        boxSizing: 'border-box',
         fontFamily: 'inherit',
         fontSize: 13,
         fontWeight: isPrimary || isDanger ? 600 : 500,
@@ -447,16 +495,15 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function BasaltIcon({ size = 20, animate = false }) {
+    function BasaltIcon({ size = 20, motion = 'none' }) {
       const orbitStyle = {
         transformOrigin: '12px 12px',
         transformBox: 'view-box',
-        ...(animate ? { animation: 'basalt-orbit-spin 2.6s linear infinite' } : {}),
-      }
-      const coreStyle = {
-        transformOrigin: '12px 12px',
-        transformBox: 'view-box',
-        ...(animate ? { animation: 'basalt-core-pulse 1.15s ease-in-out infinite' } : {}),
+        ...(motion === 'loading'
+          ? { animation: 'basalt-orbit-spin 2.6s linear infinite' }
+          : motion === 'hover'
+            ? { animation: 'basalt-orbit-hover 180ms ease-out 1' }
+            : {}),
       }
       return h(
         'svg',
@@ -477,7 +524,7 @@ window.__ModuleLoader__.load({
           'style',
           null,
           '@keyframes basalt-orbit-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}' +
-            '@keyframes basalt-core-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.55}}',
+            '@keyframes basalt-orbit-hover{from{transform:rotate(0deg)}to{transform:rotate(45deg)}}',
         ),
         h('path', { d: 'M12 2.8 19.95 7.4v9.2L12 21.2 4.05 16.6V7.4Z' }),
         h(
@@ -486,7 +533,32 @@ window.__ModuleLoader__.load({
           h('path', { d: 'M15.44 7.09a6 6 0 0 1 0 9.82' }),
           h('path', { d: 'M8.56 16.91a6 6 0 0 1 0-9.82' }),
         ),
-        h('circle', { cx: 12, cy: 12, r: 1.85, fill: 'currentColor', stroke: 'none', style: coreStyle }),
+        h('circle', { cx: 12, cy: 12, r: 1.85, fill: 'currentColor', stroke: 'none' }),
+      )
+    }
+
+    function ChevronIcon({ size = 12, direction = 'down', reduced = false }) {
+      return h(
+        'svg',
+        {
+          width: size,
+          height: size,
+          viewBox: '0 0 16 16',
+          fill: 'none',
+          stroke: 'currentColor',
+          strokeWidth: 1.6,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+          'aria-hidden': true,
+          focusable: 'false',
+          style: {
+            display: 'block',
+            flexShrink: 0,
+            transform: direction === 'up' ? 'rotate(180deg)' : 'rotate(0deg)',
+            transition: reduced ? 'none' : 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        },
+        h('path', { d: 'm4 6 4 4 4-4' }),
       )
     }
 
@@ -497,11 +569,12 @@ window.__ModuleLoader__.load({
         const meta = stateMeta(view)
         const wide = !props || props.wide !== false
         const [hover, setHover] = React.useState(false)
+        const reduced = useReducedMotion()
         let shortLabel = t(meta.short)
         if (view.state === 'loading' && typeof view.percent === 'number') {
-          shortLabel += ' ' + Math.round(view.percent) + '%'
+          shortLabel = Math.round(view.percent) + '%'
         }
-        const label = t('footerPrefix') + ' · ' + shortLabel
+        const motion = reduced ? 'none' : view.state === 'loading' ? 'loading' : hover ? 'hover' : 'none'
         return h(
           'section',
           {
@@ -519,17 +592,21 @@ window.__ModuleLoader__.load({
           h(
             'button',
             {
+              ref: (node) => store.setAnchor(node),
               type: 'button',
               title: t('title') + ' — ' + t(meta.label),
               'aria-label': t('title') + ' — ' + t(meta.label),
+              'aria-haspopup': 'dialog',
+              'aria-expanded': Boolean(state.open),
+              'aria-controls': 'basalt-control-popover',
               onClick: () => store.toggleOpen(),
               onMouseEnter: () => setHover(true),
               onMouseLeave: () => setHover(false),
               style: {
                 appearance: 'none',
                 border: 'none',
-                background: hover ? COLOR.hover : 'transparent',
-                color: hover ? COLOR.textPrimary : COLOR.textSecondary,
+                background: hover || state.open ? COLOR.hover : 'transparent',
+                color: hover || state.open ? COLOR.textPrimary : COLOR.textSecondary,
                 borderRadius: 8,
                 padding: wide ? '5px 8px' : '5px',
                 display: 'flex',
@@ -543,7 +620,7 @@ window.__ModuleLoader__.load({
                 lineHeight: 1.2,
                 cursor: 'pointer',
                 textAlign: 'left',
-                transition: 'background-color 140ms ease, color 140ms ease',
+                transition: reduced ? 'none' : 'background-color 140ms ease, color 140ms ease',
               },
             },
             h(
@@ -559,11 +636,11 @@ window.__ModuleLoader__.load({
                   height: 20,
                   flexShrink: 0,
                   color: COLOR.textPrimary,
-                  transform: hover ? 'scale(1.06)' : 'scale(1)',
-                  transition: 'transform 180ms ease',
+                  transform: hover && !reduced ? 'scale(1.03)' : 'scale(1)',
+                  transition: reduced ? 'none' : 'transform 160ms ease',
                 },
               },
-              h(BasaltIcon, { size: 20, animate: hover }),
+              h(BasaltIcon, { size: 20, motion }),
               h('span', {
                 style: {
                   position: 'absolute',
@@ -580,16 +657,36 @@ window.__ModuleLoader__.load({
             ),
             wide
               ? h(
-                  'span',
-                  {
-                    style: {
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                      color: COLOR.textSecondary,
+                  React.Fragment,
+                  null,
+                  h('span', { style: { color: COLOR.textPrimary, fontWeight: 500 } }, t('footerPrefix')),
+                  h(
+                    'span',
+                    {
+                      style: {
+                        marginLeft: 'auto',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                        color: COLOR.textSecondary,
+                        fontVariantNumeric: 'tabular-nums',
+                      },
                     },
-                  },
-                  label,
+                    shortLabel,
+                  ),
+                  h(
+                    'span',
+                    {
+                      'aria-hidden': true,
+                      style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        height: 14,
+                        color: COLOR.textTertiary,
+                      },
+                    },
+                    h(ChevronIcon, { size: 12, direction: 'down', reduced }),
+                  ),
                 )
               : null,
           ),
@@ -597,6 +694,7 @@ window.__ModuleLoader__.load({
       }
 
       function ProgressBar({ view }) {
+        const reduced = useReducedMotion()
         if (view.state !== 'loading') return null
         const percent = typeof view.percent === 'number' ? Math.max(0, Math.min(100, view.percent)) : null
         return h(
@@ -638,7 +736,7 @@ window.__ModuleLoader__.load({
                 width: (percent === null ? 0 : percent) + '%',
                 borderRadius: 999,
                 background: COLOR.brand,
-                transition: 'width 200ms ease',
+                transition: reduced ? 'none' : 'width 180ms ease',
               },
             }),
           ),
@@ -677,53 +775,58 @@ window.__ModuleLoader__.load({
         )
       }
 
-      function renderActions(view, state) {
+      function renderActions(view, state, onStop) {
         const pending = state.actionPending
         const disabled = Boolean(pending)
         const start = (tone = 'primary') =>
           h(Btn, {
-            label: pending === 'start' ? t('action.start') : t('action.start'),
+            label: t('action.start'),
             onClick: () => store.performAction('start'),
             disabled,
             tone,
             t,
+            fullWidth: true,
           })
-        const stop = (label = t('action.stop'), tone = 'danger') =>
+        const stop = (label = t('action.stop'), tone = 'secondary') =>
           h(Btn, {
             label,
-            onClick: () => store.performAction('stop'),
+            onClick: onStop,
             disabled,
             tone,
             t,
+            fullWidth: true,
           })
 
         let nodes = []
         if (view.state === 'paused_loaded') {
           nodes = [
-            stop(t('action.completeUnload'), 'primary'),
             h(Btn, {
               label: t('action.restore'),
               onClick: () => store.performAction('start'),
               disabled,
-              tone: 'secondary',
+              tone: 'primary',
               t,
+              fullWidth: true,
             }),
+            stop(t('action.completeUnload'), 'secondary'),
           ]
         } else if (view.state === 'unloaded') {
           nodes = [start('primary'), stop(t('action.stop'), 'secondary')]
         } else if (view.state === 'paused_unloaded') {
           nodes = [start('primary')]
         } else if (view.state === 'loading' || view.state === 'stopping') {
-          nodes = [
-            h(Btn, { label: t('action.start'), disabled: true, tone: 'secondary', t }),
-            h(Btn, { label: t('action.stop'), disabled: true, tone: 'secondary', t }),
-          ]
+          return null
         } else if (view.state === 'ready' || view.state === 'busy') {
-          nodes = [stop(t('action.stop'), 'danger')]
+          nodes = [stop(t('action.stop'), 'secondary')]
         } else if (view.state === 'offline') {
           nodes = [
-            h(Btn, { label: t('action.start'), disabled: true, tone: 'secondary', t }),
-            h(Btn, { label: t('action.stop'), disabled: true, tone: 'secondary', t }),
+            h(Btn, {
+              label: t('action.retry'),
+              onClick: () => store.refresh(),
+              tone: 'secondary',
+              t,
+              fullWidth: true,
+            }),
           ]
         } else if (view.state === 'error') {
           const canRetry = view.connection === 'online' && !view.paused
@@ -734,30 +837,124 @@ window.__ModuleLoader__.load({
               disabled: disabled || !canRetry,
               tone: 'primary',
               t,
+              fullWidth: true,
             }),
             h(Btn, {
               label: t('action.stop'),
-              onClick: () => store.performAction('stop'),
+              onClick: onStop,
               disabled: disabled || !canRetry,
               tone: 'secondary',
               t,
+              fullWidth: true,
             }),
           ]
         } else {
           nodes = [
-            h(Btn, { label: t('action.start'), disabled: true, tone: 'secondary', t }),
-            h(Btn, { label: t('action.stop'), disabled: true, tone: 'secondary', t }),
+            h(Btn, {
+              label: t('action.retry'),
+              onClick: () => store.refresh(),
+              tone: 'secondary',
+              t,
+              fullWidth: true,
+            }),
           ]
         }
 
-        return h('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 } }, ...nodes)
+        return h(
+          'div',
+          {
+            style: {
+              display: 'grid',
+              gridTemplateColumns: nodes.length > 1 ? 'repeat(2, minmax(0, 1fr))' : '1fr',
+              gap: 8,
+              marginTop: 14,
+            },
+          },
+          ...nodes,
+        )
       }
 
       function Panel() {
         const state = useStore(store)
         const open = state.open
+        const reduced = useReducedMotion()
+        const [rendered, setRendered] = React.useState(open)
+        const [visible, setVisible] = React.useState(false)
+        const [detailsOpen, setDetailsOpen] = React.useState(false)
+        const [confirmStop, setConfirmStop] = React.useState(false)
+        const [position, setPosition] = React.useState({ left: 16, top: 16 })
         const cardRef = React.useRef(null)
         const closeRef = React.useRef(null)
+
+        React.useEffect(() => {
+          let frame = null
+          let timer = null
+          if (open) {
+            setRendered(true)
+            if (reduced) {
+              setVisible(true)
+            } else {
+              frame = requestAnimationFrame(() => setVisible(true))
+            }
+          } else {
+            setVisible(false)
+            timer = setTimeout(() => setRendered(false), reduced ? 0 : 180)
+          }
+          return () => {
+            if (frame !== null) cancelAnimationFrame(frame)
+            if (timer !== null) clearTimeout(timer)
+          }
+        }, [open, reduced])
+
+        React.useEffect(() => {
+          if (!open) {
+            setDetailsOpen(false)
+            setConfirmStop(false)
+          }
+        }, [open])
+
+        React.useEffect(() => {
+          if (!rendered) return undefined
+          const updatePosition = () => {
+            const card = cardRef.current
+            if (!card) return
+            const anchor = store.getAnchor()
+            const rect = anchor && typeof anchor.getBoundingClientRect === 'function'
+              ? anchor.getBoundingClientRect()
+              : null
+            const margin = 16
+            const gap = 8
+            const width = card.offsetWidth || 336
+            const height = card.offsetHeight || 260
+            const viewportWidth = window.innerWidth || 1280
+            const viewportHeight = window.innerHeight || 800
+            let left = rect ? rect.left : margin
+            let top = rect ? rect.top - height - gap : viewportHeight - height - margin
+
+            // Keep the popover directly above its sidebar entry, like the account menu.
+            // Expanding details grows upward and never covers the invoking entry.
+            if (rect && top < margin) top = rect.bottom + gap
+            const minimumLeft = rect ? Math.min(rect.left, margin) : margin
+            left = Math.max(minimumLeft, Math.min(left, viewportWidth - width - margin))
+            top = Math.max(margin, Math.min(top, viewportHeight - height - margin))
+            const next = { left: Math.round(left), top: Math.round(top) }
+            setPosition((previous) =>
+              previous.left === next.left && previous.top === next.top ? previous : next,
+            )
+          }
+
+          updatePosition()
+          window.addEventListener('resize', updatePosition)
+          let observer = null
+          if (typeof ResizeObserver === 'function' && cardRef.current) {
+            observer = new ResizeObserver(updatePosition)
+            observer.observe(cardRef.current)
+          }
+          return () => {
+            window.removeEventListener('resize', updatePosition)
+            if (observer) observer.disconnect()
+          }
+        }, [rendered, detailsOpen, confirmStop, state.snapshot && state.snapshot.state])
 
         React.useEffect(() => {
           if (!open) return undefined
@@ -768,15 +965,26 @@ window.__ModuleLoader__.load({
               store.closePanel()
             }
           }
+          const onPointerDown = (event) => {
+            const card = cardRef.current
+            const anchor = store.getAnchor()
+            if (card && card.contains(event.target)) return
+            if (anchor && anchor.contains(event.target)) return
+            store.closePanel()
+          }
           window.addEventListener('keydown', onKeyDown)
+          document.addEventListener('pointerdown', onPointerDown, true)
           if (closeRef.current && typeof closeRef.current.focus === 'function') {
-            closeRef.current.focus()
+            closeRef.current.focus({ preventScroll: true })
           }
           return () => {
             window.removeEventListener('keydown', onKeyDown)
-            if (previous && typeof previous.focus === 'function') {
+            document.removeEventListener('pointerdown', onPointerDown, true)
+            const active = document.activeElement
+            const focusWasInside = !active || active === document.body || (cardRef.current && cardRef.current.contains(active))
+            if (focusWasInside && previous && typeof previous.focus === 'function') {
               try {
-                previous.focus()
+                previous.focus({ preventScroll: true })
               } catch {
                 // Focus restoration is best-effort.
               }
@@ -784,7 +992,7 @@ window.__ModuleLoader__.load({
           }
         }, [open])
 
-        if (!open) return null
+        if (!rendered) return null
 
         const view = effectiveView(state, t)
         const meta = stateMeta(view)
@@ -793,6 +1001,21 @@ window.__ModuleLoader__.load({
           typeof view.context === 'number'
             ? view.context.toLocaleString() + ' ' + t('unit.tokens')
             : '—'
+        const compactContext =
+          typeof view.context === 'number'
+            ? (view.context >= 1000000
+                ? (view.context / 1000000).toFixed(1).replace(/\.0$/, '') + 'M'
+                : Math.round(view.context / 1000) + 'K') + ' ' + t('unit.tokens')
+            : '—'
+        const modelName = view.model_display || view.model || 'unbound'
+        const onStop = () => {
+          if (view.busy && !confirmStop) {
+            setConfirmStop(true)
+            return
+          }
+          setConfirmStop(false)
+          store.performAction('stop')
+        }
         let workload = t('detail.workload.idle')
         if (view.busy) {
           workload =
@@ -821,26 +1044,22 @@ window.__ModuleLoader__.load({
               position: 'fixed',
               inset: 0,
               zIndex: 10000,
-              background: COLOR.mask,
-              display: 'flex',
-              alignItems: 'flex-end',
-              justifyContent: 'flex-start',
-              padding: 16,
-              boxSizing: 'border-box',
-            },
-            onMouseDown: (event) => {
-              if (event.target === event.currentTarget) store.closePanel()
+              pointerEvents: 'none',
             },
           },
           h(
             'div',
             {
               ref: cardRef,
+              id: 'basalt-control-popover',
               role: 'dialog',
-              'aria-modal': 'true',
+              'aria-modal': 'false',
               'aria-label': t('title'),
               style: {
-                width: 380,
+                position: 'absolute',
+                left: position.left,
+                top: position.top,
+                width: 336,
                 maxWidth: 'calc(100vw - 32px)',
                 maxHeight: 'calc(100vh - 32px)',
                 overflowY: 'auto',
@@ -849,12 +1068,21 @@ window.__ModuleLoader__.load({
                 border: '1px solid ' + COLOR.border,
                 background: COLOR.surface,
                 color: COLOR.textPrimary,
-                boxShadow: '0 12px 32px rgba(0, 0, 0, 0.24)',
-                padding: 16,
+                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.16)',
+                padding: 14,
                 fontFamily: 'inherit',
                 fontSize: 13,
                 lineHeight: 1.5,
                 colorScheme: 'light dark',
+                pointerEvents: 'auto',
+                opacity: visible ? 1 : 0,
+                transform: reduced ? 'none' : visible ? 'translateY(0)' : 'translateY(4px)',
+                transformOrigin: 'left bottom',
+                transition: reduced
+                  ? 'none'
+                  : visible
+                    ? 'opacity 180ms ease-out, transform 240ms cubic-bezier(0.22, 1, 0.36, 1)'
+                    : 'opacity 110ms ease-in, transform 170ms cubic-bezier(0.4, 0, 1, 1)',
               },
               onMouseDown: (event) => event.stopPropagation(),
             },
@@ -894,11 +1122,14 @@ window.__ModuleLoader__.load({
                         color: COLOR.textPrimary,
                       },
                     },
-                    h(BasaltIcon, { size: 22 }),
+                    h(BasaltIcon, {
+                      size: 20,
+                      motion: reduced ? 'none' : view.state === 'loading' ? 'loading' : 'none',
+                    }),
                   ),
                   h(
                     'div',
-                    { style: { fontSize: 15, fontWeight: 600, lineHeight: 1.3 } },
+                    { style: { fontSize: 14, fontWeight: 600, lineHeight: 1.3 } },
                     t('title'),
                   ),
                 ),
@@ -953,10 +1184,26 @@ window.__ModuleLoader__.load({
                 '×',
               ),
             ),
+            h(
+              'div',
+              {
+                title: modelName,
+                style: {
+                  marginTop: 12,
+                  color: COLOR.textPrimary,
+                  fontSize: 12,
+                  fontWeight: 500,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                },
+              },
+              modelName,
+            ),
             // Description
             h(
               'div',
-              { style: { color: COLOR.textSecondary, marginTop: 8 } },
+              { style: { color: COLOR.textSecondary, marginTop: 4, fontSize: 12 } },
               t(meta.desc),
             ),
             // Progress (loading only)
@@ -1054,7 +1301,45 @@ window.__ModuleLoader__.load({
                   t('pending'),
                 )
               : null,
-            // Details
+            // Inline confirmation only when stopping could interrupt active work.
+            confirmStop && view.busy
+              ? h(
+                  'div',
+                  {
+                    style: {
+                      marginTop: 12,
+                      padding: 10,
+                      borderRadius: 8,
+                      border: '1px solid ' + COLOR.border,
+                      background: COLOR.surfaceSoft,
+                      color: COLOR.textSecondary,
+                      fontSize: 12,
+                    },
+                  },
+                  h('div', null, t('closeHint')),
+                  h(
+                    'div',
+                    { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 10 } },
+                    h(Btn, {
+                      label: t('action.cancel'),
+                      onClick: () => setConfirmStop(false),
+                      tone: 'secondary',
+                      t,
+                      fullWidth: true,
+                    }),
+                    h(Btn, {
+                      label: t('action.confirmStop'),
+                      onClick: onStop,
+                      tone: 'danger',
+                      t,
+                      fullWidth: true,
+                    }),
+                  ),
+                )
+              : null,
+            // Primary actions
+            renderActions(view, state, onStop),
+            // Compact status summary and progressive disclosure.
             h(
               'div',
               {
@@ -1062,44 +1347,103 @@ window.__ModuleLoader__.load({
                   borderTop: '1px solid ' + COLOR.separator,
                   marginTop: 12,
                   paddingTop: 10,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
                   fontSize: 12,
+                  color: COLOR.textSecondary,
+                  minHeight: 26,
                 },
               },
-              h(DetailRow, { label: t('detail.model'), value: view.model_display || view.model || 'unbound' }),
-              h(DetailRow, { label: t('detail.context'), value: contextValue }),
-              h(DetailRow, {
-                label: t('detail.admission'),
-                value:
-                  view.paused || view.state === 'stopping'
-                    ? t('detail.admission.paused')
-                    : t('detail.admission.unpaused'),
-              }),
-              h(DetailRow, { label: t('detail.workload'), value: workload }),
-              h(DetailRow, { label: t('detail.operation'), value: operation }),
-              h(DetailRow, {
-                label: t('detail.updated'),
-                value: formatTime(view.updated_at, t),
-              }),
-              h(DetailRow, {
-                label: t('detail.freshness'),
-                value: view.stale ? t('detail.stale') : t('detail.fresh'),
-                valueColor: view.stale ? COLOR.warn : COLOR.textPrimary,
-              }),
+              h('span', { style: { whiteSpace: 'nowrap' } }, compactContext),
+              h('span', { 'aria-hidden': true, style: { color: COLOR.textTertiary } }, '·'),
+              h(
+                'span',
+                {
+                  style: {
+                    minWidth: 0,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  },
+                },
+                workload,
+              ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  'aria-expanded': detailsOpen,
+                  'aria-controls': 'basalt-control-details',
+                  onClick: () => setDetailsOpen((value) => !value),
+                  style: {
+                    appearance: 'none',
+                    border: 'none',
+                    background: 'transparent',
+                    color: COLOR.textSecondary,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 3,
+                    padding: '3px 0 3px 6px',
+                    marginLeft: 'auto',
+                    flexShrink: 0,
+                    fontFamily: 'inherit',
+                    fontSize: 12,
+                    cursor: 'pointer',
+                  },
+                },
+                detailsOpen ? t('details.hide') : t('details.show'),
+                h(ChevronIcon, { size: 12, direction: detailsOpen ? 'up' : 'down', reduced }),
+              ),
             ),
-            // Actions
-            renderActions(view, state),
-            // Cross-client hint
             h(
               'div',
               {
+                'aria-hidden': !detailsOpen,
                 style: {
-                  marginTop: 10,
-                  color: COLOR.textSecondary,
-                  fontSize: 12,
-                  lineHeight: 1.45,
+                  display: 'grid',
+                  gridTemplateRows: detailsOpen ? '1fr' : '0fr',
+                  marginTop: detailsOpen ? 8 : 0,
+                  opacity: detailsOpen ? 1 : 0,
+                  transform: detailsOpen ? 'translateY(0)' : 'translateY(-4px)',
+                  pointerEvents: detailsOpen ? 'auto' : 'none',
+                  transition: reduced
+                    ? 'none'
+                    : detailsOpen
+                      ? 'grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1), margin-top 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out, transform 240ms cubic-bezier(0.22, 1, 0.36, 1)'
+                      : 'grid-template-rows 170ms cubic-bezier(0.4, 0, 1, 1), margin-top 170ms cubic-bezier(0.4, 0, 1, 1), opacity 110ms ease-in, transform 170ms cubic-bezier(0.4, 0, 1, 1)',
                 },
               },
-              t('closeHint'),
+              h(
+                'div',
+                { style: { minHeight: 0, overflow: 'hidden' } },
+                h(
+                  'div',
+                  {
+                    id: 'basalt-control-details',
+                    style: {
+                      padding: '8px 9px',
+                      borderRadius: 8,
+                      background: COLOR.surfaceSoft,
+                      fontSize: 12,
+                    },
+                  },
+                  h(DetailRow, { label: t('detail.model'), value: modelName }),
+                  h(DetailRow, { label: t('detail.context'), value: contextValue }),
+                  h(DetailRow, {
+                    label: t('detail.admission'),
+                    value:
+                      view.paused || view.state === 'stopping'
+                        ? t('detail.admission.paused')
+                        : t('detail.admission.unpaused'),
+                  }),
+                  h(DetailRow, { label: t('detail.workload'), value: workload }),
+                  h(DetailRow, {
+                    label: t('detail.updated'),
+                    value: formatTime(view.updated_at, t),
+                  }),
+                ),
+              ),
             ),
           ),
         )

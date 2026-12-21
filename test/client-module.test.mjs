@@ -87,8 +87,8 @@ test('client bundle registers the documented module shape and slots', () => {
   assert.equal(dictionaries.zh['action.stop'], '关闭模型')
   assert.equal(dictionaries.zh['action.completeUnload'], '完成卸载')
   assert.equal(dictionaries.zh['action.restore'], '恢复服务')
-  assert.equal(dictionaries.zh.title, 'Basalt · unbound')
-  assert.ok(dictionaries.zh.closeHint.includes('关闭会暂停所有客户端的新请求'))
+  assert.equal(dictionaries.zh.title, 'Basalt')
+  assert.ok(dictionaries.zh.closeHint.includes('关闭后，所有客户端的新请求都会暂停'))
 
   // Every t('...') lookup in client.js must exist in both dictionaries.
   const source = fs.readFileSync(clientPath, 'utf8')
@@ -103,16 +103,49 @@ test('client bundle registers the documented module shape and slots', () => {
   }
 })
 
-test('plugin icon uses monochrome geometric core with hover animation keyframes', () => {
+test('plugin icon uses one-shot hover motion and reserves continuous motion for loading', () => {
   const source = fs.readFileSync(clientPath, 'utf8')
   assert.ok(source.includes('basalt-orbit-spin'))
-  assert.ok(source.includes('basalt-core-pulse'))
+  assert.ok(source.includes('basalt-orbit-hover'))
+  assert.equal(source.includes('basalt-core-pulse'), false)
   assert.ok(source.includes('function BasaltIcon'))
-  assert.ok(source.includes('animate: hover'))
+  assert.ok(source.includes("motion: reduced ? 'none' : view.state === 'loading' ? 'loading' : 'none'"))
+  assert.ok(source.includes('function useReducedMotion'))
   const iconSvg = fs.readFileSync(path.resolve(here, '..', 'icon.svg'), 'utf8')
   assert.ok(iconSvg.includes('M12 2.8 19.95'))
   assert.ok(iconSvg.includes('#1F1F1F'))
   assert.equal(iconSvg.includes('#60a5fa'), false)
+})
+
+test('panel is an anchored non-modal popover with progressive details and inline busy confirmation', () => {
+  const source = fs.readFileSync(clientPath, 'utf8')
+  assert.ok(source.includes("id: 'basalt-control-popover'"))
+  assert.ok(source.includes("'aria-modal': 'false'"))
+  assert.ok(source.includes('pointerEvents: \'none\''))
+  assert.equal(source.includes('background: COLOR.mask'), false)
+  assert.ok(source.includes("document.addEventListener('pointerdown', onPointerDown, true)"))
+  assert.ok(source.includes('store.getAnchor()'))
+  assert.ok(source.includes("t('details.show')"))
+  assert.ok(source.includes('confirmStop && view.busy'))
+  assert.ok(source.includes('width: 336'))
+  assert.ok(source.includes("'aria-expanded': Boolean(state.open)"))
+  assert.ok(source.includes('let left = rect ? rect.left : margin'))
+  assert.ok(source.includes('let top = rect ? rect.top - height - gap : viewportHeight - height - margin'))
+  assert.equal(source.includes('rect.right + gap'), false)
+  assert.ok(source.includes('function ChevronIcon'))
+  assert.ok(source.includes("h(ChevronIcon, { size: 12, direction: 'down', reduced })"))
+  assert.ok(source.includes("direction: detailsOpen ? 'up' : 'down'"))
+  assert.equal(source.includes("'⌃'"), false)
+  assert.equal(source.includes("+ '⌄'"), false)
+  assert.ok(source.includes("gridTemplateRows: detailsOpen ? '1fr' : '0fr'"))
+  assert.ok(source.includes("transform: detailsOpen ? 'translateY(0)' : 'translateY(-4px)'"))
+  assert.ok(source.includes('grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1)'))
+  assert.ok(source.includes('grid-template-rows 170ms cubic-bezier(0.4, 0, 1, 1)'))
+  assert.ok(source.includes("transform: reduced ? 'none' : visible ? 'translateY(0)' : 'translateY(4px)'"))
+  assert.ok(source.includes('opacity 180ms ease-out, transform 240ms cubic-bezier(0.22, 1, 0.36, 1)'))
+  assert.ok(source.includes('opacity 110ms ease-in, transform 170ms cubic-bezier(0.4, 0, 1, 1)'))
+  assert.ok(source.includes('setTimeout(() => setRendered(false), reduced ? 0 : 180)'))
+  assert.equal(source.includes('scale(0.98)'), false)
 })
 
 test('client bundle does not contain literal secret values or upstream credentials', () => {
