@@ -19,7 +19,7 @@
         "en": "Show Basalt model status and control start/stop for the fixed model unbound from DeepSeek Harness.",
         "zh": "在 DeepSeek Harness 中查看 Basalt 模型状态，并启停固定模型 unbound。"
       },
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxNCIgZmlsbD0iIzFmMjkzNyIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiM2MGE1ZmEiLz4KICA8cmVjdCB4PSIxNCIgeT0iMjciIHdpZHRoPSIyNCIgaGVpZ2h0PSI3IiByeD0iMy41IiBmaWxsPSIjOTNjNWZkIi8+CiAgPHBhdGggZD0iTTQyIDI5LjV2LTUuNSIgc3Ryb2tlPSIjZjhmYWZjIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDQ1LjVhOC41IDguNSAwIDEgMCAwLTE3IDguNSA4LjUgMCAwIDAgMCAxN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y4ZmFmYyIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICA8cGF0aCBkPSJNMzIgMjYuNXY4LjUiIHN0cm9rZT0iI2Y4ZmFmYyIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJhc2FsdCBDb250cm9sIj4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNiIgZmlsbD0iI0Y3RjZGMiIvPgogIDxyZWN0IHg9IjIuNzUiIHk9IjIuNzUiIHdpZHRoPSI1OC41IiBoZWlnaHQ9IjU4LjUiIHJ4PSIxNS4yNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTZFM0RCIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyIDMyKSBzY2FsZSgyLjM1KSB0cmFuc2xhdGUoLTEyIC0xMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFGMUYxRiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTIgMi44IDE5Ljk1IDcuNHY5LjJMMTIgMjEuMiA0LjA1IDE2LjZWNy40WiIvPgogICAgPHBhdGggZD0iTTE1LjQ0IDcuMDlhNiA2IDAgMCAxIDAgOS44MiIvPgogICAgPHBhdGggZD0iTTguNTYgMTYuOTFhNiA2IDAgMCAxIDAtOS44MiIvPgogICAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMS44NSIgZmlsbD0iIzFGMUYxRiIgc3Ryb2tlPSJub25lIi8+CiAgPC9nPgo8L3N2Zz4=",
       "author": "Ian (IanPaws)",
       "homepage": "https://github.com/IanPaws/basalt-control#readme",
       "repository": {
@@ -45,6 +45,18 @@
             "type": "git",
             "url": "https://github.com/IanPaws/basalt-control",
             "commit": "96060f3dd26af151449c78e7a03b428c5f33f465"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0"
+          }
+        },
+        {
+          "version": "0.1.3",
+          "publishTimestamp": 1797843789,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/IanPaws/basalt-control",
+            "commit": "5ba77695bd16f700016038bd99db11fcd9b269ab"
           },
           "engines": {
             "dsh": ">=0.3.0-rc.1 <0.4.0"
