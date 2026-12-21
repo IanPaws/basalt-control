@@ -61,6 +61,18 @@
           "engines": {
             "dsh": ">=0.3.0-rc.1 <0.4.0"
           }
+        },
+        {
+          "version": "0.1.4",
+          "publishTimestamp": 1797868494,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/IanPaws/basalt-control",
+            "commit": "ffc42ec5153bc475b5099d08361954d964448138"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0"
+          }
         }
       ]
     }
